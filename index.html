@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AGF Quirk Awards 2026 🏆</title>
+<meta name="description" content="Vote for your colleagues in the 2026 AGF Quirk Awards.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#6CB33F; --green-2:#8FD45C; --forest:#0B2E1C; --deep:#06190F;
+    --sun:#FFC83D; --pink:#FF6B8B; --sky:#5EC8F2; --cream:#FFF8E7; --ink:#06190F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"DM Sans",system-ui,sans-serif; color:var(--cream);
+    background:var(--deep); overflow-x:hidden; min-height:100dvh;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:"Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+  /* Background */
+  #bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+  .b1{width:520px;height:520px;background:var(--green);top:-160px;left:-140px}
+  .b2{width:420px;height:420px;background:#1E7A4A;bottom:-140px;right:-100px}
+  .b3{width:260px;height:260px;background:var(--sun);top:40%;left:60%;opacity:.18}
+  .grain{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .floaty{position:absolute;font-size:34px;opacity:.22;user-select:none}
+
+  /* Top bar */
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:16px;padding:14px clamp(14px,4vw,32px)}
+  .logo{background:#fff;border-radius:14px;padding:6px 10px;display:flex;align-items:center;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+  .logo img{height:34px;display:block}
+  .progress{flex:1;height:12px;background:rgba(255,248,231,.12);border-radius:99px;overflow:hidden;opacity:0}
+  .progress .bar{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--sun));border-radius:99px}
+  .count{font-weight:700;font-size:14px;min-width:54px;text-align:right;opacity:0;font-variant-numeric:tabular-nums}
+  .demo{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:30;background:var(--sun);color:var(--ink);font-size:12px;font-weight:700;padding:6px 12px;border-radius:99px;display:none}
+
+  /* Stage */
+  main{position:relative;z-index:5;min-height:100dvh;display:grid;place-items:center;padding:96px 16px 40px}
+  .screen{display:none;width:100%;max-width:640px}
+  .screen.on{display:block}
+
+  /* Intro */
+  #intro{text-align:center}
+  .kicker{display:inline-flex;gap:8px;align-items:center;background:rgba(255,248,231,.1);border:1px solid rgba(255,248,231,.2);padding:8px 16px;border-radius:99px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .big-trophy{font-size:clamp(84px,18vw,130px);display:inline-block;margin:18px 0 6px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.4))}
+  .title{font-size:clamp(46px,11vw,96px);line-height:.9;font-weight:800}
+  .title .line{display:block;overflow:hidden;padding:.06em 0}
+  .title .w{display:inline-block}
+  .title .accent{color:var(--green-2)}
+  .title .sun{color:var(--sun)}
+  .sub{margin:20px auto 30px;max-width:440px;font-size:18px;line-height:1.5;color:rgba(255,248,231,.8)}
+  .stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+  .chip{background:var(--cream);color:var(--ink);font-weight:700;padding:8px 14px;border-radius:12px;font-size:14px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--green)}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;padding:16px 30px;border-radius:16px;background:var(--sun);color:var(--ink);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transition:translate .12s,box-shadow .12s}
+  .btn:hover{translate:-2px -2px;box-shadow:8px 8px 0 var(--ink)}
+  .btn:active{translate:4px 4px;box-shadow:2px 2px 0 var(--ink)}
+  .btn.green{background:var(--green)}
+  .btn[disabled]{opacity:.6;pointer-events:none}
+  .hint{margin-top:14px;font-size:13px;color:rgba(255,248,231,.55)}
+  kbd{background:rgba(255,248,231,.12);border-radius:6px;padding:2px 7px;font-family:inherit;font-weight:700}
+
+  /* Question card */
+  .card{position:relative;background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:28px;padding:clamp(24px,5vw,42px);box-shadow:10px 10px 0 var(--green)}
+  .card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .badge{font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--sun);padding:7px 12px;border-radius:99px}
+  .back{font-weight:700;font-size:14px;opacity:.6;padding:6px 8px;border-radius:8px}
+  .back:hover{opacity:1;background:rgba(6,25,15,.06)}
+  .emoji{font-size:clamp(70px,16vw,104px);line-height:1;display:inline-block;margin:10px 0 8px;transform-origin:50% 80%}
+  .q-title{font-size:clamp(28px,6vw,42px);font-weight:800;line-height:1.02;margin-bottom:10px}
+  .q-prompt{font-size:clamp(17px,3.6vw,20px);line-height:1.45;color:rgba(6,25,15,.75);margin-bottom:24px}
+  .field{position:relative}
+  .field input{width:100%;font:inherit;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(22px,5vw,28px);padding:16px 18px;border:3px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);outline:none;transition:box-shadow .15s}
+  .field input:focus{box-shadow:0 0 0 5px rgba(108,179,63,.45)}
+  .field input::placeholder{color:rgba(6,25,15,.3)}
+  .actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+  .go{display:flex;align-items:center;gap:14px}
+  .pass{font-weight:700;color:rgba(6,25,15,.55);padding:10px 12px;border-radius:10px}
+  .pass:hover{color:var(--ink);background:rgba(6,25,15,.06)}
+  .card .btn{font-size:18px;padding:14px 24px}
+  .card .hint{color:rgba(6,25,15,.45)}
+  .card kbd{background:rgba(6,25,15,.08)}
+
+  /* Review */
+  .review-list{display:grid;gap:8px;max-height:46dvh;overflow:auto;margin:6px -6px 22px;padding:4px 6px}
+  .ritem{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 14px;color:var(--ink)}
+  .ritem:hover{background:#F1FBE9}
+  .ritem .e{font-size:24px}
+  .ritem .t{flex:1;font-size:13px;font-weight:700;opacity:.6;line-height:1.2}
+  .ritem .a{font-family:"Bricolage Grotesque";font-weight:800;font-size:16px;text-align:right}
+  .ritem .a.empty{opacity:.35;font-weight:600}
+
+  /* Done */
+  #done,#already{text-align:center}
+  .done-title{font-size:clamp(40px,9vw,72px);font-weight:800;line-height:.95;margin:10px 0 16px}
+
+  /* Toast */
+  #toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--cream);border:2px solid var(--green);font-weight:700;padding:12px 20px;border-radius:99px;font-size:16px;opacity:0;pointer-events:none;white-space:nowrap}
+
+  .confetti{position:fixed;top:0;left:0;z-index:50;pointer-events:none;will-change:transform}
+
+  @media (max-width:520px){
+    .logo img{height:26px}
+    .actions{flex-direction:column-reverse;align-items:stretch}
+    .go .btn{flex:1;justify-content:center}
+    .demo{bottom:auto;top:74px}
+    .card .hint{display:none}
+  }
+</style>
+</head>
+<body>
+  <div id="bg">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="logo" href="https://agf.africa/" target="_blank" rel="noopener"><img src="logo.png" alt="African Guarantee Fund"></a>
+    <div class="progress" id="progress"><div class="bar" id="bar"></div></div>
+    <div class="count" id="count">0/21</div>
+  </header>
+
+  <main>
+    <!-- Intro -->
+    <section class="screen on" id="intro">
+      <span class="kicker">✨ AGF presents</span><br>
+      <span class="big-trophy" id="trophy">🏆</span>
+      <h1 class="title">
+        <span class="line"><span class="w">The</span> <span class="w sun" id="yr">2026</span></span>
+        <span class="line"><span class="w accent">Quirk</span> <span class="w">Awards</span></span>
+      </h1>
+      <p class="sub">19 awards. Your colleagues. Zero chill. Type the names of the legends who make AGF what it is.</p>
+      <div class="stats">
+        <span class="chip">⏱️ 3 minutes</span>
+        <span class="chip">🕵️ Anonymous</span>
+        <span class="chip">😂 Very serious</span>
+      </div>
+      <button class="btn" id="start">Let's goooo 🚀</button>
+      <p class="hint">Tip: press <kbd>Enter</kbd> to jump to the next award</p>
+    </section>
+
+    <!-- Question -->
+    <section class="screen" id="qscreen">
+      <div class="card" id="card">
+        <div class="card-top">
+          <span class="badge" id="badge">Award 01</span>
+          <button class="back" id="back">← Back</button>
+        </div>
+        <span class="emoji" id="emoji">🐦</span>
+        <h2 class="q-title" id="qtitle"></h2>
+        <p class="q-prompt" id="qprompt"></p>
+        <div class="field">
+          <input id="answer" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="60" aria-labelledby="qtitle">
+        </div>
+        <div class="actions">
+          <button class="pass" id="pass">Pass 🙈</button>
+          <div class="go">
+            <span class="hint">or press <kbd>Enter ↵</kbd></span>
+            <button class="btn green" id="next">Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Review -->
+    <section class="screen" id="review">
+      <div class="card">
+        <div class="card-top">
+          <span class="badge">Final check</span>
+          <button class="back" id="reviewBack">← Back</button>
+        </div>
+        <span class="emoji">🧐</span>
+        <h2 class="q-title">Ready to lock it in?</h2>
+        <p class="q-prompt">Tap any award to change your pick.</p>
+        <div class="review-list" id="reviewList"></div>
+        <button class="btn" id="submit" style="width:100%;justify-content:center">Submit my votes 🏆</button>
+      </div>
+    </section>
+
+    <!-- Done -->
+    <section class="screen" id="done">
+      <span class="big-trophy" id="doneTrophy">🏆</span>
+      <h2 class="done-title">Your votes<br>are <span style="color:var(--sun)">IN!</span></h2>
+      <p class="sub">Winners get revealed at the party. Until then, act natural 😎</p>
+      <button class="btn green" id="again">Throw more confetti 🎉</button>
+    </section>
+
+    <!-- Already voted -->
+    <section class="screen" id="already">
+      <span class="big-trophy">🗳️</span>
+      <h2 class="done-title">You've already<br>voted!</h2>
+      <p class="sub">One ballot per person. Nice try though 😏 See you at the awards.</p>
+      <button class="btn green" id="again2">Confetti anyway 🎉</button>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <div class="demo" id="demo">Demo mode: votes stay in this browser</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="config.js"></script>
+<script src="questions.js"></script>
+<script>
+(function(){
+  const CFG = window.AGF_CONFIG || {};
+  const Q = window.AGF_QUESTIONS;
+  const DEMO = !CFG.SCRIPT_URL || CFG.SCRIPT_URL.indexOf("PASTE") !== -1;
+  const K = { voted:"agf_quirk_2026_voted", draft:"agf_quirk_2026_draft", vid:"agf_quirk_2026_vid", demo:"agf_quirk_2026_demo_votes" };
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = id => document.getElementById(id);
+  const store = {
+    get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+    del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  };
+
+  if (new URLSearchParams(location.search).has("reset")) { Object.values(K).forEach(store.del); }
+  if (DEMO) $("demo").style.display = "block";
+  if (CFG.YEAR) $("yr").textContent = CFG.YEAR;
+
+  let answers = {};
+  try { answers = JSON.parse(store.get(K.draft) || "{}") || {}; } catch(e){ answers = {}; }
+  let idx = 0;
+  let busy = false;
+  const awardCount = Q.filter(q => q.type === "award").length;
+
+  // ---------- Background floaties ----------
+  const bg = $("bg");
+  const icons = Q.map(q => q.emoji).concat(["🏆","⭐","✨"]);
+  for (let i = 0; i < 16; i++){
+    const s = document.createElement("span");
+    s.className = "floaty";
+    s.textContent = icons[i % icons.length];
+    s.style.left = (Math.random()*96) + "%";
+    s.style.top = (Math.random()*92) + "%";
+    s.style.fontSize = (22 + Math.random()*26) + "px";
+    bg.appendChild(s);
+    if (!reduce) gsap.to(s, { y: "+=" + (20 + Math.random()*40), x: "+=" + (Math.random()*30-15), rotation: Math.random()*30-15, duration: 3 + Math.random()*3, repeat: -1, yoyo: true, ease: "sine.inOut", delay: Math.random()*2 });
+  }
+  if (!reduce){
+    gsap.to(".b1", { x: 120, y: 80, duration: 12, repeat: -1, yoyo: true, ease: "sine.inOut" });
+    gsap.to(".b2", { x: -100, y: -60, duration: 14, repeat: -1, yoyo: true, ease: "sine.inOut" });
+    gsap.to(".b3", { x: -200, y: 100, duration: 10, repeat: -1, yoyo: true, ease: "sine.inOut" });
+  }
+
+  // ---------- Intro ----------
+  function introIn(){
+    const tl = gsap.timeline({ defaults:{ ease:"power4.out" } });
+    tl.from(".topbar .logo", { y:-60, opacity:0, duration:.7 })
+      .from("#intro .kicker", { y:20, opacity:0, duration:.5 }, "-=.3")
+      .from("#trophy", { scale:0, rotation:-200, duration:1, ease:"elastic.out(1,.5)" }, "-=.3")
+      .from(".title .w", { yPercent:110, rotation:6, duration:.9, stagger:.08 }, "-=.8")
+      .from("#intro .sub", { y:20, opacity:0, duration:.6 }, "-=.5")
+      .from("#intro .chip", { y:30, opacity:0, scale:.6, stagger:.08, duration:.6, ease:"back.out(2)" }, "-=.4")
+      .from("#start", { scale:0, duration:.8, ease:"elastic.out(1,.55)" }, "-=.45")
+      .from("#intro .hint", { opacity:0, duration:.5 }, "-=.4");
+    if (!reduce) gsap.to("#trophy", { y:-12, rotation:6, duration:1.6, repeat:-1, yoyo:true, ease:"sine.inOut", delay:1.6 });
+  }
+
+  function show(id){
+    document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id));
+  }
+
+  // ---------- Progress ----------
+  function setProgress(n){
+    gsap.to("#bar", { width: (n / Q.length * 100) + "%", duration:.6, ease:"power3.out" });
+    $("count").textContent = n + "/" + Q.length;
+  }
+
+  // ---------- Question rendering ----------
+  function fill(i){
+    const q = Q[i];
+    const awardNum = Q.slice(0, i + 1).filter(x => x.type === "award").length;
+    $("badge").textContent = q.type === "award" ? ("Award " + String(awardNum).padStart(2,"0") + " of " + awardCount) : (i === 0 ? "Warm up" : "Last one!");
+    $("emoji").textContent = q.emoji;
+    $("qtitle").textContent = q.title;
+    $("qprompt").textContent = q.prompt;
+    const inp = $("answer");
+    inp.value = answers[q.id] || "";
+    inp.placeholder = q.placeholder || "Type a colleague's name…";
+    inp.setAttribute("autocapitalize", q.type === "award" ? "words" : "sentences");
+    $("back").style.visibility = i === 0 ? "hidden" : "visible";
+    $("pass").textContent = q.type === "award" ? "Pass 🙈" : "Skip";
+    $("next").textContent = i === Q.length - 1 ? "Review →" : "Next →";
+    setProgress(i);
+  }
+
+  let wiggle;
+  function cardIn(dir){
+    const tl = gsap.timeline();
+    tl.fromTo("#card", { x: dir * 140, rotation: dir * 5, opacity:0 }, { x:0, rotation:0, opacity:1, duration:.7, ease:"back.out(1.6)" })
+      .fromTo("#emoji", { scale:0, rotation:-40 }, { scale:1, rotation:0, duration:.8, ease:"elastic.out(1,.45)" }, "-=.45")
+      .fromTo(["#qtitle","#qprompt",".field",".actions"], { y:18, opacity:0 }, { y:0, opacity:1, stagger:.06, duration:.45, ease:"power3.out" }, "-=.65");
+    if (wiggle) wiggle.kill();
+    if (!reduce) wiggle = gsap.to("#emoji", { rotation: 8, duration: .9, repeat:-1, yoyo:true, ease:"sine.inOut", delay: 1 });
+    setTimeout(() => { if (window.innerWidth > 520) $("answer").focus({ preventScroll:true }); }, 350);
+    return tl;
+  }
+  function cardOut(dir){
+    return gsap.to("#card", { x: -dir * 160, rotation: -dir * 6, opacity:0, duration:.35, ease:"power2.in" });
+  }
+
+  function go(to, dir){
+    if (busy) return;
+    busy = true;
+    cardOut(dir).then(() => {
+      if (to >= Q.length){ busy = false; openReview(); return; }
+      idx = to;
+      fill(idx);
+      cardIn(dir);
+      setTimeout(() => { busy = false; }, 450);
+    });
+  }
+
+  function save(){ store.set(K.draft, JSON.stringify(answers)); }
+
+  const hype = ["Ooh, bold pick 👀","They're gonna love this 😂","Trophy polishing ✨","Spicy! 🌶️","Called it 🎯","Respect 🫡","Iconic choice 💅","The people have spoken 📣","No notes. Perfect 👌","Absolutely deserved 🙌"];
+  const passes = ["Fair, fair 🙈","No comment? Smart 🤐","Mystery remains 🕵️","Keeping it classified 🔒"];
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+
+  function next(skip){
+    if (busy) return;
+    const q = Q[idx];
+    let v = $("answer").value.replace(/\s+/g, " ").trim();
+    if (skip){
+      delete answers[q.id]; save();
+      toast(pick(passes));
+      go(idx + 1, 1);
+      return;
+    }
+    if (!v){ shake(q.type === "award" ? "Type a name, or hit Pass 🙈" : "Just one word 👀"); return; }
+    if (q.type === "word" && /\s/.test(v)){ shake("ONE word only! 😤"); return; }
+    answers[q.id] = v; save();
+    if (q.id === "feeling") toast("“" + v + "”? Love that energy ⚡");
+    else if (q.id === "team_spirit") toast("Beautiful 💚");
+    else toast(pick(hype));
+    if (q.type === "award") miniBurst($("next"));
+    go(idx + 1, 1);
+  }
+
+  function shake(msg){
+    gsap.fromTo("#card", { x:0 }, { x:0, duration:.5, ease:"none", keyframes:{ x:[0,-14,12,-9,7,-3,0] } });
+    gsap.fromTo(".field input", { borderColor:"#FF6B8B" }, { borderColor:"#06190F", duration:1.2, delay:.3 });
+    toast(msg);
+  }
+
+  // ---------- Toast ----------
+  let toastTl;
+  function toast(msg){
+    const t = $("toast");
+    t.textContent = msg;
+    if (toastTl) toastTl.kill();
+    toastTl = gsap.timeline()
+      .fromTo(t, { y:30, opacity:0, scale:.8 }, { y:0, opacity:1, scale:1, duration:.4, ease:"back.out(2)" })
+      .to(t, { y:20, opacity:0, duration:.3, delay:1.4 });
+  }
+
+  // ---------- Confetti ----------
+  const colors = ["#6CB33F","#8FD45C","#FFC83D","#FF6B8B","#5EC8F2","#FFF8E7"];
+  function confetti(count, originX, originY){
+    if (reduce) count = Math.min(count, 30);
+    const W = window.innerWidth, H = window.innerHeight;
+    const ox = originX == null ? W / 2 : originX;
+    const oy = originY == null ? H * 0.6 : originY;
+    for (let i = 0; i < count; i++){
+      const d = document.createElement("div");
+      d.className = "confetti";
+      const sz = 6 + Math.random() * 9;
+      const shape = Math.random();
+      d.style.width = sz + "px";
+      d.style.height = (shape < .5 ? sz * .45 : sz) + "px";
+      d.style.background = colors[i % colors.length];
+      d.style.borderRadius = shape > .8 ? "50%" : "2px";
+      document.body.appendChild(d);
+      const angle = Math.random() * Math.PI * 2;
+      const power = 160 + Math.random() * Math.max(W, H) * .45;
+      gsap.set(d, { x: ox, y: oy, rotation: Math.random()*360 });
+      gsap.timeline({ onComplete: () => d.remove() })
+        .to(d, { x: ox + Math.cos(angle) * power, y: oy + Math.sin(angle) * power * .8 - 140, rotation: "+=" + (Math.random()*720-360), duration: .9 + Math.random()*.4, ease: "power3.out" })
+        .to(d, { y: H + 40, x: "+=" + (Math.random()*160 - 80), rotation: "+=" + (Math.random()*540), duration: 1.6 + Math.random()*1.4, ease: "power1.in" })
+        .to(d, { opacity: 0, duration: .4 }, "-=.4");
+    }
+  }
+  function miniBurst(el){
+    const r = el.getBoundingClientRect();
+    confetti(18, r.left + r.width/2, r.top + r.height/2);
+  }
+  function emojiRain(){
+    const set = ["🏆","🎉","⭐","💚","🥳","✨"];
+    for (let i = 0; i < (reduce ? 8 : 26); i++){
+      const s = document.createElement("div");
+      s.className = "confetti";
+      s.style.fontSize = (24 + Math.random()*26) + "px";
+      s.textContent = set[i % set.length];
+      document.body.appendChild(s);
+      gsap.set(s, { x: Math.random() * window.innerWidth, y: -60 });
+      gsap.to(s, { y: window.innerHeight + 80, rotation: Math.random()*360 - 180, duration: 2.4 + Math.random()*2, delay: Math.random()*1.2, ease: "power1.in", onComplete: () => s.remove() });
+    }
+  }
+
+  // ---------- Review ----------
+  function openReview(){
+    setProgress(Q.length);
+    const list = $("reviewList");
+    list.textContent = "";
+    Q.forEach((q, i) => {
+      const b = document.createElement("button");
+      b.className = "ritem";
+      const e = document.createElement("span"); e.className = "e"; e.textContent = q.emoji;
+      const t = document.createElement("span"); t.className = "t"; t.textContent = q.type === "award" ? q.title : (i === 0 ? "Your mood today" : "AGF in one word");
+      const a = document.createElement("span"); a.className = "a" + (answers[q.id] ? "" : " empty"); a.textContent = answers[q.id] || "passed";
+      b.append(e, t, a);
+      b.addEventListener("click", () => { show("qscreen"); idx = i; fill(i); cardIn(-1); });
+      list.appendChild(b);
+    });
+    show("review");
+    gsap.timeline()
+      .fromTo("#review .card", { y:60, opacity:0, rotation:-2 }, { y:0, opacity:1, rotation:0, duration:.7, ease:"back.out(1.5)" })
+      .fromTo(".ritem", { x:-30, opacity:0 }, { x:0, opacity:1, stagger:.03, duration:.35, ease:"power2.out" }, "-=.4")
+      .fromTo("#submit", { scale:.6, opacity:0 }, { scale:1, opacity:1, duration:.6, ease:"elastic.out(1,.6)" }, "-=.2");
+  }
+
+  // ---------- Submit ----------
+  function voterId(){
+    let id = store.get(K.vid);
+    if (!id){
+      id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2));
+      store.set(K.vid, id);
+    }
+    return id;
+  }
+
+  async function send(payload){
+    if (DEMO){
+      let all = [];
+      try { all = JSON.parse(store.get(K.demo) || "[]"); } catch(e){}
+      all.push(Object.assign({ t: new Date().toISOString() }, payload.answers));
+      store.set(K.demo, JSON.stringify(all));
+      await new Promise(r => setTimeout(r, 900));
+      return true;
+    }
+    const opts = { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(payload) };
+    try {
+      const r = await fetch(CFG.SCRIPT_URL, opts);
+      const j = await r.json();
+      return !!j.ok;
+    } catch(e){
+      // Some browsers block reading the reply. Send again blind; the sheet ignores duplicates.
+      try { await fetch(CFG.SCRIPT_URL, Object.assign({ mode:"no-cors" }, opts)); return true; }
+      catch(e2){ return false; }
+    }
+  }
+
+  const sendingLines = ["Counting ballots… jk 😅","Bribing the judges…","Polishing trophies…","Almost there…"];
+  async function submit(){
+    const btn = $("submit");
+    btn.disabled = true;
+    let n = 0;
+    btn.textContent = sendingLines[0];
+    const ticker = setInterval(() => { n = (n + 1) % sendingLines.length; btn.textContent = sendingLines[n]; }, 900);
+    const ok = await send({ voterId: voterId(), answers: answers });
+    clearInterval(ticker);
+    if (!ok){
+      btn.disabled = false;
+      btn.textContent = "Try again 🔁";
+      toast("Hmm, the internet blinked. Try again?");
+      return;
+    }
+    store.set(K.voted, "1");
+    store.del(K.draft);
+    celebrate();
+  }
+
+  function celebrate(){
+    show("done");
+    gsap.to(["#progress","#count"], { opacity:0, duration:.4 });
+    gsap.timeline()
+      .fromTo("#doneTrophy", { y:-400, rotation:-30 }, { y:0, rotation:0, duration:1.2, ease:"bounce.out" })
+      .add(() => { confetti(160); emojiRain(); }, "-=.5")
+      .fromTo(".done-title", { scale:.3, opacity:0 }, { scale:1, opacity:1, duration:.8, ease:"elastic.out(1,.5)" }, "-=.6")
+      .fromTo("#done .sub, #again", { y:20, opacity:0 }, { y:0, opacity:1, stagger:.1, duration:.5 }, "-=.3");
+    if (!reduce) gsap.to("#doneTrophy", { rotation: 8, y:-10, duration:1.4, repeat:-1, yoyo:true, ease:"sine.inOut", delay:1.6 });
+  }
+
+  // ---------- Events ----------
+  $("start").addEventListener("click", () => {
+    miniBurst($("start"));
+    gsap.to("#intro", { y:-40, opacity:0, duration:.45, ease:"power2.in", onComplete: () => {
+      show("qscreen");
+      gsap.to(["#progress","#count"], { opacity:1, duration:.5 });
+      idx = 0; fill(0); cardIn(1);
+    }});
+  });
+  $("next").addEventListener("click", () => next(false));
+  $("pass").addEventListener("click", () => next(true));
+  $("back").addEventListener("click", () => { if (idx > 0) go(idx - 1, -1); });
+  $("reviewBack").addEventListener("click", () => { show("qscreen"); idx = Q.length - 1; fill(idx); cardIn(-1); });
+  $("submit").addEventListener("click", submit);
+  $("again").addEventListener("click", () => { confetti(120); emojiRain(); });
+  $("again2").addEventListener("click", () => { confetti(120); emojiRain(); });
+  $("answer").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); next(false); } });
+  $("answer").addEventListener("input", () => {
+    if (!reduce) gsap.fromTo("#emoji", { scale:1.12 }, { scale:1, duration:.3, ease:"back.out(3)", overwrite:"auto" });
+  });
+
+  // ---------- Boot ----------
+  if (store.get(K.voted)){
+    show("already");
+    gsap.from("#already > *", { y:30, opacity:0, stagger:.1, duration:.6, ease:"back.out(1.6)" });
+  } else {
+    introIn();
+  }
+})();
+</script>
+</body>
+</html>

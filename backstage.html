@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Backstage · AGF Quirk Awards</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --green:#6CB33F; --green-2:#8FD45C; --forest:#0B2E1C; --deep:#06190F; --sun:#FFC83D; --pink:#FF6B8B; --cream:#FFF8E7; --ink:#06190F; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"DM Sans",system-ui,sans-serif;background:var(--deep);color:var(--cream);min-height:100vh;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.display{font-family:"Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px clamp(14px,4vw,32px) 80px}
+
+  /* Locked view */
+  #locked{display:none;min-height:100vh;place-items:center;text-align:center;padding:20px}
+  #locked .big{font-size:96px}
+  #locked h1{font-size:44px;margin:10px 0}
+  #locked p{opacity:.6}
+
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{background:#fff;border-radius:12px;padding:6px 10px;display:flex}
+  .logo img{height:30px}
+  .brand h1{font-size:clamp(24px,4vw,34px);font-weight:800;line-height:1}
+  .brand small{display:block;font-family:"DM Sans";font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--green-2);margin-bottom:4px}
+  .tools{display:flex;gap:8px;flex-wrap:wrap}
+  .tbtn{font-weight:700;font-size:14px;padding:10px 14px;border-radius:12px;background:rgba(255,248,231,.08);border:1px solid rgba(255,248,231,.18)}
+  .tbtn:hover{background:rgba(255,248,231,.16)}
+  .tbtn.on{background:var(--green);color:var(--ink);border-color:var(--green)}
+  .tbtn.hot{background:var(--sun);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--green);font-family:"Bricolage Grotesque";font-weight:800;font-size:15px}
+
+  .banner{background:var(--sun);color:var(--ink);font-weight:700;padding:10px 14px;border-radius:12px;margin-bottom:20px;display:none}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+  .stat{background:var(--forest);border:1px solid rgba(255,248,231,.1);border-radius:18px;padding:18px}
+  .stat .n{font-family:"Bricolage Grotesque";font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+  .stat .l{font-size:13px;opacity:.65;margin-top:6px;font-weight:500}
+
+  .clouds{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:22px}
+  .cloud{background:var(--cream);color:var(--ink);border-radius:22px;padding:22px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--green)}
+  .cloud h3{font-size:20px;margin-bottom:12px}
+  .words{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+  .words span{font-family:"Bricolage Grotesque";font-weight:800;line-height:1.05;display:inline-block}
+  .words sup{font-family:"DM Sans";font-size:11px;font-weight:700;opacity:.45;margin-left:2px}
+  .empty{opacity:.5;font-size:14px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+  .award{background:var(--forest);border:1px solid rgba(255,248,231,.1);border-radius:22px;padding:20px;position:relative;overflow:hidden}
+  .award .head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .award .em{font-size:38px;line-height:1}
+  .award h3{font-size:19px;line-height:1.1}
+  .award .votes{font-size:12px;opacity:.55;font-weight:700;margin-top:3px}
+  .row{margin:9px 0}
+  .row .top{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;margin-bottom:5px}
+  .row .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row .c{font-variant-numeric:tabular-nums;opacity:.8}
+  .track{height:10px;border-radius:99px;background:rgba(255,248,231,.08);overflow:hidden}
+  .fill{height:100%;width:0;border-radius:99px;background:rgba(255,248,231,.35)}
+  .row.win .fill{background:linear-gradient(90deg,var(--green),var(--sun))}
+  .row.win .name{color:var(--sun)}
+  .variants{font-size:11px;opacity:.45;margin-top:3px}
+  .more{font-size:13px;font-weight:700;color:var(--green-2);margin-top:8px}
+  .tie{position:absolute;top:16px;right:16px;background:var(--pink);color:var(--ink);font-size:11px;font-weight:800;padding:4px 8px;border-radius:99px;letter-spacing:.06em}
+
+  /* Ceremony */
+  #stage{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 50% 30%,#14502F 0%,var(--deep) 70%);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;overflow:hidden}
+  #stage .close{position:absolute;top:18px;right:20px;font-weight:700;opacity:.7;padding:8px 12px;border-radius:10px;background:rgba(255,248,231,.08)}
+  #stage .pos{position:absolute;top:22px;left:24px;font-weight:700;opacity:.6;font-size:14px}
+  .spot{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,61,.22),transparent 60%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+  .s-inner{display:flex;flex-direction:column;align-items:center;position:relative;will-change:transform}
+  .flash{position:absolute;inset:0;background:#FFF8E7;opacity:0;pointer-events:none;z-index:2}
+  .s-em{font-size:clamp(90px,16vw,150px);line-height:1;position:relative}
+  .s-title{font-size:clamp(36px,7vw,76px);font-weight:800;line-height:1;margin:16px 0 10px;position:relative}
+  .s-prompt{font-size:clamp(17px,2.4vw,22px);opacity:.75;max-width:720px;position:relative}
+  .s-name{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(44px,9vw,110px);line-height:1;margin:34px 0 8px;min-height:1.1em;color:var(--sun);position:relative}
+  .s-count{font-weight:700;opacity:.7;min-height:1.4em;position:relative}
+  .s-runners{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;min-height:40px;position:relative}
+  .s-runners span{background:rgba(255,248,231,.1);border:1px solid rgba(255,248,231,.2);padding:8px 14px;border-radius:99px;font-weight:700;font-size:15px}
+  .s-ctrl{display:flex;gap:12px;margin-top:34px;position:relative;flex-wrap:wrap;justify-content:center}
+  .bigbtn{font-family:"Bricolage Grotesque";font-weight:800;font-size:20px;padding:14px 26px;border-radius:16px;background:var(--sun);color:var(--ink);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--green)}
+  .bigbtn.ghost{background:transparent;color:var(--cream);border-color:rgba(255,248,231,.35);box-shadow:none}
+  .confetti{position:fixed;top:0;left:0;z-index:80;pointer-events:none}
+  .keys{position:absolute;bottom:16px;font-size:12px;opacity:.4}
+</style>
+</head>
+<body>
+  <section id="locked">
+    <div>
+      <div class="big">🫥</div>
+      <h1>Nothing to see here</h1>
+      <p>Move along. Nothing at all.</p>
+    </div>
+  </section>
+
+  <div class="wrap" id="app" style="display:none">
+    <header>
+      <div class="brand">
+        <a class="logo" href="index.html"><img src="logo.png" alt="AGF"></a>
+        <div><small>🔒 Backstage</small><h1>Quirk Awards Results</h1></div>
+      </div>
+      <div class="tools">
+        <button class="tbtn" id="refresh">↻ Refresh</button>
+        <button class="tbtn on" id="auto">Live: on</button>
+        <button class="tbtn on" id="merge" title="Merges small typos like Brain / Brian">Smart merge: on</button>
+        <button class="tbtn" id="csv">⬇ CSV</button>
+        <button class="tbtn hot" id="ceremony">🎤 Ceremony mode</button>
+      </div>
+    </header>
+
+    <div class="banner" id="banner">Demo data. Paste your Apps Script URL into config.js to see real votes.</div>
+
+    <div class="stats">
+      <div class="stat"><div class="n" id="sBallots">0</div><div class="l">Ballots in</div></div>
+      <div class="stat"><div class="n" id="sAwards">19</div><div class="l">Awards up for grabs</div></div>
+      <div class="stat"><div class="n" id="sNames">0</div><div class="l">Different people nominated</div></div>
+      <div class="stat"><div class="n" id="sLast" style="font-size:26px;padding-top:8px">…</div><div class="l">Last vote</div></div>
+    </div>
+
+    <div class="clouds">
+      <div class="cloud"><h3>🌤️ How people are feeling</h3><div class="words" id="wFeeling"></div></div>
+      <div class="cloud"><h3>💚 AGF in one word</h3><div class="words" id="wSpirit"></div></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <section id="stage">
+    <div class="spot"></div>
+    <span class="pos" id="sPos"></span>
+    <button class="close" id="sClose">✕ Exit</button>
+    <button class="close" id="sSound" style="right:110px">🔊 Sound on</button>
+    <div class="flash" id="flash"></div>
+    <div class="s-inner">
+    <div class="s-em" id="sEm"></div>
+    <h2 class="s-title" id="sTitle"></h2>
+    <p class="s-prompt" id="sPrompt"></p>
+    <div class="s-name" id="sName"></div>
+    <div class="s-count" id="sCount"></div>
+    <div class="s-runners" id="sRunners"></div>
+    </div>
+    <div class="s-ctrl">
+      <button class="bigbtn ghost" id="sPrev">← Prev</button>
+      <button class="bigbtn" id="sReveal">🥁 Drumroll…</button>
+      <button class="bigbtn ghost" id="sNext">Next →</button>
+    </div>
+    <div class="keys">Space = reveal · ← → = move · M = sound · Esc = exit</div>
+  </section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="config.js"></script>
+<script src="questions.js"></script>
+<script>
+(function(){
+  const CFG = window.AGF_CONFIG || {};
+  const Q = window.AGF_QUESTIONS;
+  const AWARDS = Q.filter(q => q.type === "award");
+  const DEMO = !CFG.SCRIPT_URL || CFG.SCRIPT_URL.indexOf("PASTE") !== -1;
+  const KEY = new URLSearchParams(location.search).get("key") || "";
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  let rows = [];
+  let tallies = {};
+  let smartMerge = true;
+  let autoTimer = null;
+  let firstRender = true;
+
+  // ---------- Data ----------
+  async function load(){
+    if (DEMO) return demoRows();
+    const url = CFG.SCRIPT_URL + (CFG.SCRIPT_URL.indexOf("?") === -1 ? "?" : "&") + "key=" + encodeURIComponent(KEY) + "&_=" + Date.now();
+    const r = await fetch(url);
+    const j = await r.json();
+    if (!j.ok) throw new Error("locked");
+    return j.rows || [];
+  }
+
+  function demoRows(){
+    let seed = 7;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    const people = ["Amina Otieno","Brian Kamau","Chloe Mensah","David Njoroge","Esther Wanjiku","Felix Adeyemi","Grace Achieng","Hassan Ali","Ivy Mutua","Joseph Banda"];
+    const typo = n => { const r = rnd(); if (r < .15) return n.toLowerCase(); if (r < .22) return n.split(" ")[0]; if (r < .27) return n.replace("ia","ai").replace("an","na"); return n; };
+    const feel = ["Excited","Tired","Blessed","Hungry","Ready","Sleepy","Pumped","Grateful","Excited","Happy","Happy","Festive"];
+    const spirit = ["Family","Vibrant","Unstoppable","Dynamic","Family","Fun","Teamwork","Resilient","Family","Vibrant"];
+    const out = [];
+    for (let i = 0; i < 34; i++){
+      const o = { t: new Date(Date.now() - (34 - i) * 3600e3).toISOString() };
+      o.feeling = feel[Math.floor(rnd() * feel.length)];
+      o.team_spirit = spirit[Math.floor(rnd() * spirit.length)];
+      AWARDS.forEach((a, ai) => {
+        if (rnd() < .08) { o[a.id] = ""; return; }
+        const fav = (ai * 3) % people.length;
+        const p = rnd() < .45 ? people[fav] : people[Math.floor(rnd() * people.length)];
+        o[a.id] = typo(p);
+      });
+      out.push(o);
+    }
+    try { JSON.parse(localStorage.getItem("agf_quirk_2026_demo_votes") || "[]").forEach(v => out.push(v)); } catch(e){}
+    return out;
+  }
+
+  // ---------- Name matching ----------
+  const norm = s => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  const titleCase = s => s.replace(/\s+/g, " ").trim().split(" ").map(w => w ? w[0].toUpperCase() + w.slice(1).toLowerCase() : w).join(" ");
+  function lev(a, b){
+    if (a === b) return 0;
+    const m = a.length, n = b.length;
+    let prev = Array.from({ length: n + 1 }, (_, j) => j);
+    for (let i = 1; i <= m; i++){
+      const cur = [i];
+      for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[n];
+  }
+
+  function tally(values, merge){
+    const groups = {};
+    values.forEach(raw => {
+      const k = norm(raw);
+      if (!k) return;
+      if (!groups[k]) groups[k] = { key: k, count: 0, variants: {} };
+      groups[k].count++;
+      const v = raw.replace(/\s+/g, " ").trim();
+      groups[k].variants[v] = (groups[k].variants[v] || 0) + 1;
+    });
+    let list = Object.values(groups).sort((a, b) => b.count - a.count);
+    if (merge){
+      const kept = [];
+      list.forEach(g => {
+        const gFirst = g.key.split(" ")[0];
+        const target = kept.find(k => {
+          const kFirst = k.key.split(" ")[0];
+          const d = lev(k.key, g.key);
+          const limit = Math.min(k.key.length, g.key.length) >= 7 ? 2 : 1;
+          if (d <= limit && k.key[0] === g.key[0]) return true;
+          // a lone first name joins the only full name that starts with it
+          if (g.key.indexOf(" ") === -1 && kFirst === gFirst && kept.filter(x => x.key.split(" ")[0] === gFirst).length === 1) return true;
+          return false;
+        });
+        if (target){
+          target.count += g.count;
+          Object.entries(g.variants).forEach(([v, c]) => { target.variants[v] = (target.variants[v] || 0) + c; });
+          if (g.key.length > target.key.length && g.count >= target.count / 2) target.key = g.key;
+        } else kept.push(g);
+      });
+      list = kept.sort((a, b) => b.count - a.count);
+    }
+    list.forEach(g => {
+      const variants = Object.entries(g.variants).sort((a, b) => b[1] - a[1] || b[0].length - a[0].length);
+      const longest = variants.map(v => v[0]).sort((a, b) => b.split(" ").length - a.split(" ").length)[0];
+      g.name = titleCase(longest.split(" ").length > variants[0][0].split(" ").length ? longest : variants[0][0]);
+      g.variantList = variants.map(v => v[0]);
+    });
+    return list;
+  }
+
+  function compute(){
+    tallies = {};
+    AWARDS.forEach(a => { tallies[a.id] = tally(rows.map(r => r[a.id]), smartMerge); });
+  }
+
+  // ---------- Render ----------
+  function render(){
+    compute();
+    $("sBallots").textContent = rows.length;
+    $("sAwards").textContent = AWARDS.length;
+    const everyone = tally(AWARDS.flatMap(a => rows.map(r => r[a.id])), smartMerge);
+    $("sNames").textContent = everyone.length;
+    const last = rows.map(r => new Date(r.t)).filter(d => !isNaN(d)).sort((a, b) => b - a)[0];
+    $("sLast").textContent = last ? ago(last) : "No votes yet";
+
+    words("wFeeling", rows.map(r => r.feeling));
+    words("wSpirit", rows.map(r => r.team_spirit));
+
+    const grid = $("grid");
+    grid.textContent = "";
+    AWARDS.forEach(a => {
+      const list = tallies[a.id];
+      const total = list.reduce((s, g) => s + g.count, 0);
+      const card = el("div", "award");
+      const head = el("div", "head");
+      head.append(el("span", "em", a.emoji));
+      const hd = el("div");
+      hd.append(el("h3", null, a.title), el("div", "votes", total + (total === 1 ? " vote" : " votes")));
+      head.append(hd);
+      card.append(head);
+      if (list.length > 1 && list[0].count === list[1].count) card.append(el("span", "tie", "TIE"));
+      if (!list.length) card.append(el("p", "empty", "No votes yet"));
+      const max = list.length ? list[0].count : 1;
+      list.slice(0, 5).forEach((g, i) => {
+        const row = el("div", "row" + (g.count === max ? " win" : ""));
+        const top = el("div", "top");
+        top.append(el("span", "name", (g.count === max ? "👑 " : "") + g.name), el("span", "c", g.count + " · " + Math.round(g.count / total * 100) + "%"));
+        const track = el("div", "track");
+        const fill = el("div", "fill");
+        fill.dataset.w = (g.count / max * 100) + "%";
+        track.append(fill);
+        row.append(top, track);
+        if (g.variantList.length > 1) row.append(el("div", "variants", "Typed as: " + g.variantList.slice(0, 4).join(", ")));
+        card.append(row);
+      });
+      if (list.length > 5) card.append(el("div", "more", "+" + (list.length - 5) + " more nominees"));
+      grid.append(card);
+    });
+
+    const fills = grid.querySelectorAll(".fill");
+    if (firstRender){
+      gsap.from(".stat", { y: 30, opacity: 0, stagger: .07, duration: .6, ease: "back.out(1.6)" });
+      gsap.from(".cloud", { y: 30, opacity: 0, stagger: .1, duration: .6, delay: .15, ease: "power3.out" });
+      gsap.from(".award", { y: 40, opacity: 0, stagger: .04, duration: .6, delay: .25, ease: "power3.out" });
+      gsap.to(fills, { width: (i, t) => t.dataset.w, duration: 1.1, stagger: .015, delay: .5, ease: "power3.out" });
+      firstRender = false;
+    } else {
+      fills.forEach(f => f.style.width = f.dataset.w);
+    }
+  }
+
+  function words(id, values){
+    const box = $(id);
+    box.textContent = "";
+    const list = tally(values, false).slice(0, 30);
+    if (!list.length){ box.append(el("span", "empty", "Nothing yet")); return; }
+    const max = list[0].count;
+    const palette = ["#06190F","#2E7D32","#6CB33F","#C98A00","#D94A6A"];
+    list.forEach((g, i) => {
+      const s = el("span", null, titleCase(g.name));
+      s.style.fontSize = (15 + (g.count / max) * 30) + "px";
+      s.style.color = palette[i % palette.length];
+      s.append(el("sup", null, g.count));
+      box.append(s);
+    });
+    if (firstRender) gsap.from(box.children, { scale: 0, opacity: 0, stagger: .03, duration: .5, delay: .4, ease: "back.out(2.5)" });
+  }
+
+  function ago(d){
+    const s = Math.round((Date.now() - d) / 1000);
+    if (s < 60) return "Just now";
+    if (s < 3600) return Math.floor(s / 60) + " min ago";
+    if (s < 86400) return Math.floor(s / 3600) + " hr ago";
+    return d.toLocaleDateString();
+  }
+
+  async function refresh(){
+    $("refresh").textContent = "↻ Loading…";
+    try {
+      rows = await load();
+      $("locked").style.display = "none";
+      $("app").style.display = "block";
+      render();
+    } catch(e){
+      if (e.message === "locked" || !rows.length){ lock(); }
+    }
+    $("refresh").textContent = "↻ Refresh";
+  }
+
+  function lock(){
+    $("app").style.display = "none";
+    $("locked").style.display = "grid";
+    stopAuto();
+  }
+
+  function startAuto(){ stopAuto(); autoTimer = setInterval(refresh, 30000); }
+  function stopAuto(){ if (autoTimer) clearInterval(autoTimer); autoTimer = null; }
+
+  // ---------- CSV ----------
+  function downloadCsv(){
+    const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+    const lines = [["Award","Rank","Name","Votes","Typed as"].map(q).join(",")];
+    AWARDS.forEach(a => tallies[a.id].forEach((g, i) => lines.push([a.title, i + 1, g.name, g.count, g.variantList.join(" | ")].map(q).join(","))));
+    const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "AGF Quirk Awards 2026 results.csv";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  // ---------- Confetti ----------
+  const colors = ["#6CB33F","#8FD45C","#FFC83D","#FF6B8B","#5EC8F2","#FFF8E7"];
+  function confetti(count){
+    const W = innerWidth, H = innerHeight;
+    for (let i = 0; i < count; i++){
+      const d = el("div", "confetti");
+      const sz = 7 + Math.random() * 10;
+      d.style.width = sz + "px"; d.style.height = (Math.random() < .5 ? sz * .45 : sz) + "px";
+      d.style.background = colors[i % colors.length];
+      d.style.borderRadius = Math.random() > .8 ? "50%" : "2px";
+      document.body.append(d);
+      const fromLeft = i % 2 === 0;
+      gsap.set(d, { x: fromLeft ? -20 : W + 20, y: H * .75, rotation: Math.random() * 360 });
+      gsap.timeline({ onComplete: () => d.remove() })
+        .to(d, { x: fromLeft ? Math.random() * W * .7 : W - Math.random() * W * .7, y: Math.random() * H * .35, rotation: "+=" + (Math.random() * 720), duration: 1 + Math.random() * .5, ease: "power3.out" })
+        .to(d, { y: H + 40, x: "+=" + (Math.random() * 200 - 100), rotation: "+=" + 400, duration: 2 + Math.random() * 1.5, ease: "power1.in" });
+    }
+  }
+
+  // ---------- Ceremony ----------
+  let cIdx = 0, revealed = false, rolling = false;
+  function openStage(){
+    stopAuto();
+    $("stage").style.display = "flex";
+    cIdx = 0; showAward(1);
+    if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  }
+  function closeStage(){
+    cancelRoll();
+    $("stage").style.display = "none";
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    if ($("auto").classList.contains("on")) startAuto();
+  }
+  function showAward(dir){
+    const a = AWARDS[cIdx];
+    revealed = false; rolling = false;
+    $("sPos").textContent = "Award " + (cIdx + 1) + " of " + AWARDS.length;
+    $("sEm").textContent = a.emoji;
+    $("sTitle").textContent = a.title;
+    $("sPrompt").textContent = a.prompt;
+    $("sName").textContent = "";
+    gsap.set("#sName", { scale: 1, opacity: 1, y: 0 });
+    gsap.set("#sEm", { scale: 1 });
+    $("sCount").textContent = "";
+    $("sRunners").textContent = "";
+    $("sReveal").textContent = "🥁 Drumroll…";
+    $("sReveal").style.visibility = "visible";
+    gsap.timeline()
+      .fromTo("#sEm", { scale: 0, rotation: dir * -90 }, { scale: 1, rotation: 0, duration: .9, ease: "elastic.out(1,.5)" })
+      .fromTo("#sTitle", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: "power3.out" }, "-=.6")
+      .fromTo("#sPrompt", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .5 }, "-=.35");
+  }
+  // Drumroll sound: the roll runs from 0s and the cymbal splash hits at 4.27s
+  const CRASH_AT = 4.27;
+  const drum = new Audio("drumroll.mp3");
+  drum.preload = "auto";
+  let soundOn = true;
+  let rollRaf = null, rollTl = null;
+
+  function cancelRoll(){
+    if (rollRaf) cancelAnimationFrame(rollRaf);
+    rollRaf = null;
+    if (rollTl) rollTl.kill();
+    rollTl = null;
+    try { drum.pause(); drum.currentTime = 0; } catch(e){}
+    gsap.killTweensOf(["#sEm", ".s-inner", ".spot"]);
+    gsap.set(".s-inner", { scale: 1, x: 0 });
+    gsap.set(".spot", { scale: 1, opacity: 1 });
+    rolling = false;
+  }
+
+  async function reveal(){
+    if (rolling) return;
+    if (revealed){ next(); return; }
+    const list = tallies[AWARDS[cIdx].id];
+    if (!list.length){ $("sName").textContent = "No votes 🤷"; revealed = true; $("sReveal").textContent = "Next award →"; return; }
+    rolling = true;
+    $("sReveal").style.visibility = "hidden";
+    const pool = list.slice(0, 6).map(g => g.name);
+    const max = list[0].count;
+    const winners = list.filter(g => g.count === max);
+    const myAward = cIdx;
+
+    // Start the sound, then run everything off one clock that starts with it
+    let t0 = performance.now();
+    if (soundOn){
+      try { drum.currentTime = 0; await drum.play(); } catch(e){}
+      t0 = performance.now() - (drum.currentTime || 0) * 1000;
+    }
+    if (myAward !== cIdx || !rolling) return;
+
+    // Tension builds over the whole roll
+    rollTl = gsap.timeline()
+      .to(".s-inner", { scale: 1.05, duration: CRASH_AT, ease: "power2.in" }, 0)
+      .to(".spot", { scale: 1.5, opacity: 1, duration: CRASH_AT, ease: "power2.in" }, 0)
+      .to("#sEm", { rotation: 8, duration: .1, repeat: Math.floor(CRASH_AT / .1) - 1, yoyo: true, ease: "none" }, 0)
+      .to("#sEm", { scale: 1.25, duration: CRASH_AT, ease: "power3.in" }, 0);
+
+    // Names shuffle fast, then slow down, then go quiet just before the splash
+    let nextSwitch = 0, n = 0;
+    const HUSH = .32;
+    const loop = () => {
+      const t = (performance.now() - t0) / 1000;
+      if (t >= CRASH_AT){ land(); return; }
+      if (t >= CRASH_AT - HUSH){
+        if ($("sName").textContent !== "…"){
+          $("sName").textContent = "…";
+          gsap.fromTo("#sName", { scale: 1 }, { scale: .6, opacity: .5, duration: HUSH, ease: "power2.in" });
+        }
+      } else if (t >= nextSwitch){
+        $("sName").textContent = pool[n % pool.length];
+        gsap.fromTo("#sName", { y: -24, opacity: .35, scale: 1 }, { y: 0, opacity: 1, duration: .07 });
+        n++;
+        nextSwitch = t + 0.06 + Math.pow(t / CRASH_AT, 2.4) * 0.34;
+      }
+      rollRaf = requestAnimationFrame(loop);
+    };
+    rollRaf = requestAnimationFrame(loop);
+
+    function land(){
+      rollRaf = null;
+      if (rollTl) rollTl.kill();
+      rollTl = null;
+      gsap.killTweensOf("#sEm");
+      $("sName").textContent = winners.map(w => w.name).join(" & ");
+      $("sCount").textContent = (winners.length > 1 ? "It's a tie! " : "") + max + (max === 1 ? " vote" : " votes");
+      // The splash
+      gsap.fromTo("#flash", { opacity: .85 }, { opacity: 0, duration: .7, ease: "power2.out" });
+      gsap.fromTo(".s-inner", { scale: 1.12 }, { scale: 1, duration: .9, ease: "elastic.out(1,.45)" });
+      gsap.fromTo(".s-inner", { x: 0 }, { x: 0, duration: .5, ease: "none", keyframes: { x: [0, -16, 14, -10, 8, -4, 0] } });
+      gsap.to(".spot", { scale: 1, duration: 1.2, ease: "power3.out" });
+      gsap.fromTo("#sEm", { scale: 1.6, rotation: -15 }, { scale: 1, rotation: 0, duration: 1, ease: "elastic.out(1,.4)" });
+      gsap.fromTo("#sName", { scale: .2, opacity: 1, y: 0 }, { scale: 1, duration: 1.1, ease: "elastic.out(1,.4)" });
+      gsap.fromTo("#sCount", { opacity: 0, y: 10 }, { opacity: .8, y: 0, duration: .5, delay: .3 });
+      confetti(220);
+      setTimeout(() => { if (myAward === cIdx) confetti(90); }, 450);
+      const runners = list.filter(g => g.count < max).slice(0, 3);
+      runners.forEach((g, i) => $("sRunners").append(el("span", null, ["🥈","🥉","🏅"][i] + " " + g.name + " · " + g.count)));
+      gsap.fromTo("#sRunners span", { y: 20, opacity: 0 }, { y: 0, opacity: 1, stagger: .12, delay: .9, duration: .5 });
+      revealed = true; rolling = false;
+      $("sReveal").textContent = cIdx < AWARDS.length - 1 ? "Next award →" : "🎉 That's a wrap!";
+      $("sReveal").style.visibility = "visible";
+      gsap.fromTo("#sReveal", { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .5, delay: 1.2, ease: "back.out(2)" });
+    }
+  }
+  function toggleSound(){
+    soundOn = !soundOn;
+    $("sSound").textContent = soundOn ? "🔊 Sound on" : "🔇 Sound off";
+    if (!soundOn) try { drum.pause(); } catch(e){}
+  }
+  function next(){
+    if (rolling) cancelRoll();
+    if (cIdx < AWARDS.length - 1){ cIdx++; showAward(1); }
+    else confetti(260);
+  }
+  function prev(){ if (rolling) cancelRoll(); if (cIdx > 0){ cIdx--; showAward(-1); } }
+
+  // ---------- Events ----------
+  $("refresh").addEventListener("click", refresh);
+  $("auto").addEventListener("click", e => {
+    const on = !e.currentTarget.classList.contains("on");
+    e.currentTarget.classList.toggle("on", on);
+    e.currentTarget.textContent = "Live: " + (on ? "on" : "off");
+    on ? startAuto() : stopAuto();
+  });
+  $("merge").addEventListener("click", e => {
+    smartMerge = !smartMerge;
+    e.currentTarget.classList.toggle("on", smartMerge);
+    e.currentTarget.textContent = "Smart merge: " + (smartMerge ? "on" : "off");
+    render();
+  });
+  $("csv").addEventListener("click", downloadCsv);
+  $("ceremony").addEventListener("click", openStage);
+  $("sClose").addEventListener("click", closeStage);
+  $("sReveal").addEventListener("click", reveal);
+  $("sSound").addEventListener("click", toggleSound);
+  $("sNext").addEventListener("click", next);
+  $("sPrev").addEventListener("click", prev);
+  document.addEventListener("keydown", e => {
+    if ($("stage").style.display !== "flex") return;
+    if (e.key === " " || e.key === "Enter"){ e.preventDefault(); reveal(); }
+    else if (e.key === "ArrowRight") next();
+    else if (e.key === "ArrowLeft") prev();
+    else if (e.key === "Escape") closeStage();
+    else if (e.key === "m" || e.key === "M") toggleSound();
+  });
+
+  // ---------- Boot ----------
+  if (DEMO){ $("banner").style.display = "block"; }
+  if (!DEMO && !KEY){ lock(); return; }
+  refresh().then(() => { if (rows !== null) startAuto(); });
+})();
+</script>
+</body>
+</html>
