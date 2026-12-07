@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AGF Quirk Awards 2026 🏆</title>
+<title>2026 AGF Quirk &amp; People's Choice Awards 🏆</title>
 <meta name="description" content="Vote for your colleagues in the 2026 AGF Quirk Awards.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,15 +48,15 @@
   .screen.on{display:block}
 
   /* Intro */
-  #intro{text-align:center}
+  #intro{text-align:center;max-width:860px}
   .kicker{display:inline-flex;gap:8px;align-items:center;background:rgba(255,248,231,.1);border:1px solid rgba(255,248,231,.2);padding:8px 16px;border-radius:99px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-  .big-trophy{font-size:clamp(84px,18vw,130px);display:inline-block;margin:18px 0 6px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.4))}
-  .title{font-size:clamp(46px,11vw,96px);line-height:.9;font-weight:800}
+  .big-trophy{font-size:clamp(70px,14vw,110px);display:inline-block;margin:12px 0 4px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.4))}
+  .title{font-size:clamp(36px,7.4vw,74px);line-height:.92;font-weight:800}
   .title .line{display:block;overflow:hidden;padding:.06em 0}
   .title .w{display:inline-block}
   .title .accent{color:var(--green-2)}
   .title .sun{color:var(--sun)}
-  .sub{margin:20px auto 30px;max-width:440px;font-size:18px;line-height:1.5;color:rgba(255,248,231,.8)}
+  .sub{margin:18px auto 24px;max-width:440px;font-size:18px;line-height:1.5;color:rgba(255,248,231,.8)}
   .stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
   .chip{background:var(--cream);color:var(--ink);font-weight:700;padding:8px 14px;border-radius:12px;font-size:14px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--green)}
 
@@ -89,13 +89,24 @@
   .card .hint{color:rgba(6,25,15,.45)}
   .card kbd{background:rgba(6,25,15,.08)}
 
+  .field textarea{width:100%;font:inherit;font-size:18px;line-height:1.45;padding:14px 18px;border:3px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);outline:none;resize:vertical;min-height:120px;transition:box-shadow .15s}
+  .field textarea:focus{box-shadow:0 0 0 5px rgba(108,179,63,.45)}
+  .field textarea::placeholder{color:rgba(6,25,15,.3)}
+  .charcount{position:absolute;right:14px;bottom:10px;font-size:12px;font-weight:700;opacity:.35}
+  .card.is-part{background:var(--sun);box-shadow:10px 10px 0 var(--pink)}
+  .card.is-part .field,.card.is-part .pass,.card.is-part .hint{display:none}
+  .card.is-part .actions{justify-content:flex-end}
+  .card.is-part .q-title{font-size:clamp(38px,8vw,60px)}
+  .card.is-part .q-prompt{color:rgba(6,25,15,.85);font-weight:500}
+  .card.is-part .badge{background:var(--ink);color:var(--sun)}
+
   /* Review */
-  .review-list{display:grid;gap:8px;max-height:46dvh;overflow:auto;margin:6px -6px 22px;padding:4px 6px}
+  .review-list{display:grid;gap:8px;max-height:40dvh;overflow:auto;margin:6px -6px 22px;padding:4px 6px}
   .ritem{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 14px;color:var(--ink)}
   .ritem:hover{background:#F1FBE9}
   .ritem .e{font-size:24px}
   .ritem .t{flex:1;font-size:13px;font-weight:700;opacity:.6;line-height:1.2}
-  .ritem .a{font-family:"Bricolage Grotesque";font-weight:800;font-size:16px;text-align:right}
+  .ritem .a{font-family:"Bricolage Grotesque";font-weight:800;font-size:16px;text-align:right;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .ritem .a.empty{opacity:.35;font-weight:600}
 
   /* Done */
@@ -131,17 +142,18 @@
   <main>
     <!-- Intro -->
     <section class="screen on" id="intro">
-      <span class="kicker">✨ AGF presents</span><br>
+      <span class="kicker">✨ The people. The personalities. The quirks.</span><br>
       <span class="big-trophy" id="trophy">🏆</span>
       <h1 class="title">
-        <span class="line"><span class="w">The</span> <span class="w sun" id="yr">2026</span></span>
-        <span class="line"><span class="w accent">Quirk</span> <span class="w">Awards</span></span>
+        <span class="line"><span class="w">The</span> <span class="w sun" id="yr">2026</span> <span class="w">AGF</span></span>
+        <span class="line"><span class="w accent">Quirk</span> <span class="w">&amp;</span> <span class="w">People's</span></span>
+        <span class="line"><span class="w">Choice</span> <span class="w accent">Awards</span></span>
       </h1>
-      <p class="sub">19 awards. Your colleagues. Zero chill. Type the names of the legends who make AGF what it is.</p>
+      <p class="sub">Because every office has characters. AGF has legends! 19 awards, 5 rounds, zero chill.</p>
       <div class="stats">
-        <span class="chip">⏱️ 3 minutes</span>
+        <span class="chip">⏱️ 5 minutes</span>
         <span class="chip">🕵️ Anonymous</span>
-        <span class="chip">😂 Very serious</span>
+        <span class="chip">🏆 19 awards</span>
       </div>
       <button class="btn" id="start">Let's goooo 🚀</button>
       <p class="hint">Tip: press <kbd>Enter</kbd> to jump to the next award</p>
@@ -159,11 +171,13 @@
         <p class="q-prompt" id="qprompt"></p>
         <div class="field">
           <input id="answer" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="60" aria-labelledby="qtitle">
+          <textarea id="answerLong" rows="4" maxlength="300" aria-labelledby="qtitle" style="display:none"></textarea>
+          <span class="charcount" id="charcount" style="display:none">0/300</span>
         </div>
         <div class="actions">
           <button class="pass" id="pass">Pass 🙈</button>
           <div class="go">
-            <span class="hint">or press <kbd>Enter ↵</kbd></span>
+            <span class="hint" id="enterHint">or press <kbd>Enter ↵</kbd></span>
             <button class="btn green" id="next">Next →</button>
           </div>
         </div>
@@ -177,9 +191,8 @@
           <span class="badge">Final check</span>
           <button class="back" id="reviewBack">← Back</button>
         </div>
-        <span class="emoji">🧐</span>
-        <h2 class="q-title">Ready to lock it in?</h2>
-        <p class="q-prompt">Tap any award to change your pick.</p>
+        <h2 class="q-title" style="margin-top:14px">🧐 Ready to lock it in?</h2>
+        <p class="q-prompt">Tap any answer to change it.</p>
         <div class="review-list" id="reviewList"></div>
         <button class="btn" id="submit" style="width:100%;justify-content:center">Submit my votes 🏆</button>
       </div>
@@ -213,7 +226,7 @@
   const CFG = window.AGF_CONFIG || {};
   const Q = window.AGF_QUESTIONS;
   const DEMO = !CFG.SCRIPT_URL || CFG.SCRIPT_URL.indexOf("PASTE") !== -1;
-  const K = { voted:"agf_quirk_2026_voted", draft:"agf_quirk_2026_draft", vid:"agf_quirk_2026_vid", demo:"agf_quirk_2026_demo_votes" };
+  const K = { voted:"agf_quirk_2026v2_voted", draft:"agf_quirk_2026v2_draft", vid:"agf_quirk_2026v2_vid", demo:"agf_quirk_2026v2_demo_votes" };
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = id => document.getElementById(id);
   const store = {
@@ -276,21 +289,58 @@
   }
 
   // ---------- Question rendering ----------
+  const partCount = Q.filter(x => x.part).length;
+  const partOf = i => { for (let j = i; j >= 0; j--) if (Q[j].part) return Q[j].part.n; return 1; };
+  const field = () => Q[idx] && Q[idx].type === "long" ? $("answerLong") : $("answer");
+  let partMode = false;
+  const seenPart = {};
+
   function fill(i){
+    partMode = false;
+    $("card").classList.remove("is-part");
     const q = Q[i];
     const awardNum = Q.slice(0, i + 1).filter(x => x.type === "award").length;
-    $("badge").textContent = q.type === "award" ? ("Award " + String(awardNum).padStart(2,"0") + " of " + awardCount) : (i === 0 ? "Warm up" : "Last one!");
+    $("badge").textContent = q.type === "award" ? ("Award " + String(awardNum).padStart(2,"0") + " of " + awardCount) : (partOf(i) === 1 ? "Warm up" : "The final word");
     $("emoji").textContent = q.emoji;
     $("qtitle").textContent = q.title;
     $("qprompt").textContent = q.prompt;
-    const inp = $("answer");
+    const long = q.type === "long";
+    $("answer").style.display = long ? "none" : "block";
+    $("answerLong").style.display = long ? "block" : "none";
+    $("charcount").style.display = long ? "block" : "none";
+    const inp = long ? $("answerLong") : $("answer");
     inp.value = answers[q.id] || "";
     inp.placeholder = q.placeholder || "Type a colleague's name…";
-    inp.setAttribute("autocapitalize", q.type === "award" ? "words" : "sentences");
+    if (!long){
+      inp.maxLength = q.type === "text" ? 80 : 60;
+      inp.setAttribute("autocapitalize", q.type === "award" ? "words" : "sentences");
+    }
+    $("charcount").textContent = inp.value.length + "/300";
+    $("enterHint").innerHTML = long ? "or press <kbd>Ctrl + Enter</kbd>" : "or press <kbd>Enter ↵</kbd>";
     $("back").style.visibility = i === 0 ? "hidden" : "visible";
     $("pass").textContent = q.type === "award" ? "Pass 🙈" : "Skip";
     $("next").textContent = i === Q.length - 1 ? "Review →" : "Next →";
     setProgress(i);
+  }
+
+  function fillPart(i){
+    const p = Q[i].part;
+    partMode = true;
+    seenPart[i] = true;
+    $("card").classList.add("is-part");
+    $("badge").textContent = "Part " + p.n + " of " + partCount;
+    $("emoji").textContent = p.emoji;
+    $("qtitle").textContent = p.title;
+    $("qprompt").textContent = p.sub;
+    $("back").style.visibility = i === 0 ? "hidden" : "visible";
+    $("next").textContent = p.n === 1 ? "Let's start →" : "Bring it on →";
+    setProgress(i);
+  }
+
+  // show question i, with its part card first when moving forward into a new part
+  function render(i, dir){
+    if (dir > 0 && Q[i].part && !seenPart[i]) fillPart(i);
+    else fill(i);
   }
 
   let wiggle;
@@ -301,7 +351,10 @@
       .fromTo(["#qtitle","#qprompt",".field",".actions"], { y:18, opacity:0 }, { y:0, opacity:1, stagger:.06, duration:.45, ease:"power3.out" }, "-=.65");
     if (wiggle) wiggle.kill();
     if (!reduce) wiggle = gsap.to("#emoji", { rotation: 8, duration: .9, repeat:-1, yoyo:true, ease:"sine.inOut", delay: 1 });
-    setTimeout(() => { if (window.innerWidth > 520) $("answer").focus({ preventScroll:true }); }, 350);
+    setTimeout(() => {
+      if (partMode) $("next").focus({ preventScroll:true });
+      else if (window.innerWidth > 520) field().focus({ preventScroll:true });
+    }, 350);
     return tl;
   }
   function cardOut(dir){
@@ -314,7 +367,7 @@
     cardOut(dir).then(() => {
       if (to >= Q.length){ busy = false; openReview(); return; }
       idx = to;
-      fill(idx);
+      render(idx, dir);
       cardIn(dir);
       setTimeout(() => { busy = false; }, 450);
     });
@@ -328,19 +381,31 @@
 
   function next(skip){
     if (busy) return;
+    if (partMode){
+      busy = true;
+      gsap.to("#card", { scale:.9, opacity:0, duration:.3, ease:"power2.in", onComplete: () => {
+        gsap.set("#card", { scale:1 });
+        fill(idx); cardIn(1);
+        setTimeout(() => { busy = false; }, 450);
+      }});
+      return;
+    }
     const q = Q[idx];
-    let v = $("answer").value.replace(/\s+/g, " ").trim();
+    let v = field().value.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+    if (q.type !== "long") v = v.replace(/\s+/g, " ");
     if (skip){
       delete answers[q.id]; save();
       toast(pick(passes));
       go(idx + 1, 1);
       return;
     }
-    if (!v){ shake(q.type === "award" ? "Type a name, or hit Pass 🙈" : "Just one word 👀"); return; }
+    if (!v){ shake(q.type === "award" ? "Type a name, or hit Pass 🙈" : q.type === "word" ? "Just one word 👀" : "Type something, or hit Skip 👀"); return; }
     if (q.type === "word" && /\s/.test(v)){ shake("ONE word only! 😤"); return; }
     answers[q.id] = v; save();
-    if (q.id === "feeling") toast("“" + v + "”? Love that energy ⚡");
-    else if (q.id === "team_spirit") toast("Beautiful 💚");
+    if (q.id === "movie_title") toast("“" + v.slice(0, 28) + "”… in cinemas soon 🍿");
+    else if (q.id === "one_word_year") toast("“" + v + "”? Love that ⚡");
+    else if (q.id === "team_one_word") toast("Beautiful 💚");
+    else if (q.id === "collective_award") toast("That's lovely 🥹");
     else toast(pick(hype));
     if (q.type === "award") miniBurst($("next"));
     go(idx + 1, 1);
@@ -348,7 +413,7 @@
 
   function shake(msg){
     gsap.fromTo("#card", { x:0 }, { x:0, duration:.5, ease:"none", keyframes:{ x:[0,-14,12,-9,7,-3,0] } });
-    gsap.fromTo(".field input", { borderColor:"#FF6B8B" }, { borderColor:"#06190F", duration:1.2, delay:.3 });
+    gsap.fromTo(".field input, .field textarea", { borderColor:"#FF6B8B" }, { borderColor:"#06190F", duration:1.2, delay:.3 });
     toast(msg);
   }
 
@@ -415,10 +480,10 @@
       const b = document.createElement("button");
       b.className = "ritem";
       const e = document.createElement("span"); e.className = "e"; e.textContent = q.emoji;
-      const t = document.createElement("span"); t.className = "t"; t.textContent = q.type === "award" ? q.title : (i === 0 ? "Your mood today" : "AGF in one word");
+      const t = document.createElement("span"); t.className = "t"; t.textContent = q.type === "award" ? q.title : q.short;
       const a = document.createElement("span"); a.className = "a" + (answers[q.id] ? "" : " empty"); a.textContent = answers[q.id] || "passed";
       b.append(e, t, a);
-      b.addEventListener("click", () => { show("qscreen"); idx = i; fill(i); cardIn(-1); });
+      b.addEventListener("click", () => { show("qscreen"); idx = i; seenPart[i] = true; fill(i); cardIn(-1); });
       list.appendChild(b);
     });
     show("review");
@@ -496,7 +561,7 @@
     gsap.to("#intro", { y:-40, opacity:0, duration:.45, ease:"power2.in", onComplete: () => {
       show("qscreen");
       gsap.to(["#progress","#count"], { opacity:1, duration:.5 });
-      idx = 0; fill(0); cardIn(1);
+      idx = 0; render(0, 1); cardIn(1);
     }});
   });
   $("next").addEventListener("click", () => next(false));
@@ -507,6 +572,11 @@
   $("again").addEventListener("click", () => { confetti(120); emojiRain(); });
   $("again2").addEventListener("click", () => { confetti(120); emojiRain(); });
   $("answer").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); next(false); } });
+  $("answerLong").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)){ e.preventDefault(); next(false); } });
+  $("answerLong").addEventListener("input", () => { $("charcount").textContent = $("answerLong").value.length + "/300"; });
+  document.addEventListener("keydown", e => {
+    if (partMode && e.key === "Enter" && $("qscreen").classList.contains("on")){ e.preventDefault(); next(false); }
+  });
   $("answer").addEventListener("input", () => {
     if (!reduce) gsap.fromTo("#emoji", { scale:1.12 }, { scale:1, duration:.3, ease:"back.out(3)", overwrite:"auto" });
   });

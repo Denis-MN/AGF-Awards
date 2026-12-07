@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Backstage · AGF Quirk Awards</title>
+<title>Backstage · AGF Quirk &amp; People's Choice Awards</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,6 +68,15 @@
   .more{font-size:13px;font-weight:700;color:var(--green-2);margin-top:8px}
   .tie{position:absolute;top:16px;right:16px;background:var(--pink);color:var(--ink);font-size:11px;font-weight:800;padding:4px 8px;border-radius:99px;letter-spacing:.06em}
 
+  .feeds{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-bottom:22px}
+  .feed{background:var(--forest);border:1px solid rgba(255,248,231,.1);border-radius:22px;padding:20px;display:flex;flex-direction:column;max-height:460px}
+  .feed h3{font-size:20px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+  .feed h3 small{font-family:"DM Sans";font-size:12px;font-weight:700;opacity:.55}
+  .feed-list{overflow:auto;display:grid;gap:8px;padding-right:4px}
+  .feed-item{background:rgba(255,248,231,.06);border:1px solid rgba(255,248,231,.1);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+  .feed-item.movie{font-family:"Bricolage Grotesque";font-weight:700;font-size:17px}
+  .feed-item .when{display:block;font-family:"DM Sans";font-size:11px;font-weight:700;opacity:.4;margin-top:4px}
+
   /* Ceremony */
   #stage{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 50% 30%,#14502F 0%,var(--deep) 70%);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;overflow:hidden}
   #stage .close{position:absolute;top:18px;right:20px;font-weight:700;opacity:.7;padding:8px 12px;border-radius:10px;background:rgba(255,248,231,.08)}
@@ -102,7 +111,7 @@
     <header>
       <div class="brand">
         <a class="logo" href="index.html"><img src="logo.png" alt="AGF"></a>
-        <div><small>🔒 Backstage</small><h1>Quirk Awards Results</h1></div>
+        <div><small>🔒 Backstage</small><h1>Quirk &amp; People's Choice Results</h1></div>
       </div>
       <div class="tools">
         <button class="tbtn" id="refresh">↻ Refresh</button>
@@ -123,8 +132,13 @@
     </div>
 
     <div class="clouds">
-      <div class="cloud"><h3>🌤️ How people are feeling</h3><div class="words" id="wFeeling"></div></div>
-      <div class="cloud"><h3>💚 AGF in one word</h3><div class="words" id="wSpirit"></div></div>
+      <div class="cloud"><h3>✍️ 2026 at AGF in one word</h3><div class="words" id="wFeeling"></div></div>
+      <div class="cloud"><h3>💚 The AGF team in one word</h3><div class="words" id="wSpirit"></div></div>
+    </div>
+
+    <div class="feeds">
+      <div class="feed"><h3>🎬 If our year were a movie <small id="cMovie"></small></h3><div class="feed-list" id="fMovie"></div></div>
+      <div class="feed"><h3>🏅 One award for all of us <small id="cCollective"></small></h3><div class="feed-list" id="fCollective"></div></div>
     </div>
 
     <div class="grid" id="grid"></div>
@@ -186,13 +200,17 @@
     const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
     const people = ["Amina Otieno","Brian Kamau","Chloe Mensah","David Njoroge","Esther Wanjiku","Felix Adeyemi","Grace Achieng","Hassan Ali","Ivy Mutua","Joseph Banda"];
     const typo = n => { const r = rnd(); if (r < .15) return n.toLowerCase(); if (r < .22) return n.split(" ")[0]; if (r < .27) return n.replace("ia","ai").replace("an","na"); return n; };
-    const feel = ["Excited","Tired","Blessed","Hungry","Ready","Sleepy","Pumped","Grateful","Excited","Happy","Happy","Festive"];
+    const feel = ["Rollercoaster","Growth","Busy","Rewarding","Growth","Intense","Fulfilling","Wild","Rewarding","Growth"];
+    const movies = ["Mission Impossible: Q4 Edition","The Deadline Strikes Back","Fast & Furious: Approvals","Inside Out (of Office)","The Pursuit of Signatures","Everything Everywhere All at Once","Coffee, Spreadsheets & Me","Guarantee Me This"];
+    const collective = ["The Unbreakable Team Award, because no matter the pressure we always showed up for each other.","Best Family Outside Family. We laughed, we pushed, we delivered.","The Extra Mile Club Award for the late nights and early mornings nobody saw.","The We Got This Award. Every crisis this year, somebody stepped up."];
     const spirit = ["Family","Vibrant","Unstoppable","Dynamic","Family","Fun","Teamwork","Resilient","Family","Vibrant"];
     const out = [];
     for (let i = 0; i < 34; i++){
       const o = { t: new Date(Date.now() - (34 - i) * 3600e3).toISOString() };
-      o.feeling = feel[Math.floor(rnd() * feel.length)];
-      o.team_spirit = spirit[Math.floor(rnd() * spirit.length)];
+      o.one_word_year = feel[Math.floor(rnd() * feel.length)];
+      o.team_one_word = spirit[Math.floor(rnd() * spirit.length)];
+      o.movie_title = rnd() < .8 ? movies[Math.floor(rnd() * movies.length)] : "";
+      o.collective_award = rnd() < .5 ? collective[Math.floor(rnd() * collective.length)] : "";
       AWARDS.forEach((a, ai) => {
         if (rnd() < .08) { o[a.id] = ""; return; }
         const fav = (ai * 3) % people.length;
@@ -201,7 +219,7 @@
       });
       out.push(o);
     }
-    try { JSON.parse(localStorage.getItem("agf_quirk_2026_demo_votes") || "[]").forEach(v => out.push(v)); } catch(e){}
+    try { JSON.parse(localStorage.getItem("agf_quirk_2026v2_demo_votes") || "[]").forEach(v => out.push(v)); } catch(e){}
     return out;
   }
 
@@ -276,8 +294,10 @@
     const last = rows.map(r => new Date(r.t)).filter(d => !isNaN(d)).sort((a, b) => b - a)[0];
     $("sLast").textContent = last ? ago(last) : "No votes yet";
 
-    words("wFeeling", rows.map(r => r.feeling));
-    words("wSpirit", rows.map(r => r.team_spirit));
+    words("wFeeling", rows.map(r => r.one_word_year));
+    words("wSpirit", rows.map(r => r.team_one_word));
+    feed("fMovie", "cMovie", "movie_title", true);
+    feed("fCollective", "cCollective", "collective_award", false);
 
     const grid = $("grid");
     grid.textContent = "";
@@ -320,6 +340,21 @@
     } else {
       fills.forEach(f => f.style.width = f.dataset.w);
     }
+  }
+
+  function feed(id, countId, field, isMovie){
+    const box = $(id);
+    box.textContent = "";
+    const items = rows.filter(r => String(r[field] || "").trim()).sort((a, b) => new Date(b.t) - new Date(a.t));
+    $(countId).textContent = items.length + (items.length === 1 ? " answer" : " answers");
+    if (!items.length){ box.append(el("p", "empty", "Nothing yet")); return; }
+    items.forEach(r => {
+      const it = el("div", "feed-item" + (isMovie ? " movie" : ""), String(r[field]).trim());
+      const d = new Date(r.t);
+      if (!isNaN(d)) it.append(el("span", "when", ago(d)));
+      box.append(it);
+    });
+    if (firstRender) gsap.from(box.children, { y: 16, opacity: 0, stagger: .03, duration: .4, delay: .4, ease: "power2.out" });
   }
 
   function words(id, values){
@@ -374,10 +409,13 @@
     const q = v => '"' + String(v).replace(/"/g, '""') + '"';
     const lines = [["Award","Rank","Name","Votes","Typed as"].map(q).join(",")];
     AWARDS.forEach(a => tallies[a.id].forEach((g, i) => lines.push([a.title, i + 1, g.name, g.count, g.variantList.join(" | ")].map(q).join(","))));
+    lines.push("");
+    lines.push(["Open question","Answer"].map(q).join(","));
+    Q.filter(x => x.type !== "award").forEach(x => rows.forEach(r => { const v = String(r[x.id] || "").trim(); if (v) lines.push([x.short || x.title, v].map(q).join(",")); }));
     const blob = new Blob([lines.join("\n")], { type: "text/csv" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "AGF Quirk Awards 2026 results.csv";
+    a.download = "AGF Quirk and Peoples Choice Awards 2026 results.csv";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }

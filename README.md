@@ -1,4 +1,4 @@
-# AGF Quirk Awards 2026: setup
+# 2026 AGF Quirk & People's Choice Awards: setup
 
 About 10 minutes. You need a Google account and somewhere to host the files (Hostinger, Netlify Drop, GitHub Pages, anywhere static).
 
@@ -9,7 +9,7 @@ About 10 minutes. You need a Google account and somewhere to host the files (Hos
 | index.html | The voting site everyone gets |
 | backstage.html | The hidden results page plus Ceremony mode |
 | config.js | Where you paste your Google Script link |
-| questions.js | The 21 questions. Edit wording here |
+| questions.js | The 23 questions and the 5 parts. Edit wording here |
 | Code.gs | Goes into Google Apps Script. Saves votes to a Sheet |
 | logo.png | AGF logo |
 | drumroll.mp3 | Ceremony mode sound. The winner lands on the cymbal crash |
@@ -20,7 +20,7 @@ About 10 minutes. You need a Google account and somewhere to host the files (Hos
 1. Create a new Google Sheet. Call it "AGF Quirk Awards 2026".
 2. Open Extensions > Apps Script.
 3. Delete what's there, paste everything from Code.gs, then save.
-4. Pick `setup` in the function dropdown and click Run. Approve the permissions. A "Votes" tab appears in the Sheet.
+4. Pick `setup` in the function dropdown and click Run. Approve the permissions. A "Ballots" tab appears in the Sheet.
 
 ## 2. Deploy it as a web app
 

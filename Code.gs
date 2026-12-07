@@ -1,5 +1,5 @@
 /**
- * AGF Quirk Awards 2026: vote collector
+ * 2026 AGF Quirk & People's Choice Awards: vote collector
  * Paste this into Extensions > Apps Script of a new Google Sheet.
  * Then run setup() once and deploy as a Web App (see README.md).
  */
@@ -8,14 +8,15 @@
 // Change it if you like, then redeploy.
 const SECRET_KEY = 'JcCJ8XMZqMxpIwpH';
 
-const SHEET_NAME = 'Votes';
+const SHEET_NAME = 'Ballots';
 
 const QUESTION_IDS = [
-  'feeling', 'early_bird', 'night_owl', 'snack_stockist', 'cold_blooded',
-  'caffeine_junkie', 'calories_burner', 'human_megaphone', 'quiet_mouse',
-  'dance_guru', 'music_master', 'best_dressed', 'desk_decorator', 'human_google',
-  'party_pulse', 'health_freak', 'always_hungry', 'social_butterfly',
-  'accessorize', 'sunshine', 'team_spirit'
+  'movie_title', 'one_word_year', 'be_there_in_5', 'breaking_news',
+  'walking_voice_note', 'let_me_just', 'human_calendar', 'office_therapist',
+  'disappearing_act', 'main_character', 'comeback_champion', 'meeting_podcast',
+  'human_search_engine', 'calm_in_chaos', 'one_more_thing', 'entertainment_package',
+  'unsung_hero', 'safety_net', 'difference_maker', 'walking_inspiration',
+  'agf_spirit', 'team_one_word', 'collective_award'
 ];
 
 function setup() {
@@ -80,7 +81,7 @@ function doGet(e) {
 }
 
 function clean_(v) {
-  v = String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 80);
+  v = String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 400);
   if (/^[=+\-@]/.test(v)) v = "'" + v; // stops spreadsheet formula tricks
   return v;
 }
